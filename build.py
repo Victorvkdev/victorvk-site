@@ -164,25 +164,7 @@ def case_jsonld(lang, c, d, page_url, img):
 
 
 # ---------------------------------------------------------------- <head>
-ANALYTICS = """<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});
-gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
-(function(){var K="vk-consent",c=null;try{c=localStorage.getItem(K)}catch(e){}
-if(c==="granted"||c==="denied")gtag("consent","update",{analytics_storage:c});
-gtag("js",new Date());gtag("config","__GA__",{transport_type:"beacon"});
-var done=0;function load(){if(done)return;done=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=__GA__";document.head.appendChild(s)}
-addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(load,{timeout:4000})});
-addEventListener("scroll",load,{once:true,passive:true});addEventListener("click",load,{once:true});
-var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
-if(c||tz.indexOf("Europe/")!==0)return;
-document.addEventListener("DOMContentLoaded",function(){var pt=document.documentElement.lang.indexOf("pt")===0,b=document.createElement("div");
-b.className="consent";b.setAttribute("role","region");b.setAttribute("aria-label",pt?"Cookies":"Cookies");
-b.innerHTML="<p>"+(pt?"Cookies de análise me ajudam a melhorar o site.":"Analytics cookies help me improve this site.")+"</p><button type=button class=ok>OK</button><button type=button class=no>"+(pt?"Não, obrigado":"No thanks")+"</button>";
-function set(v){try{localStorage.setItem(K,v)}catch(e){}gtag("consent","update",{analytics_storage:v});b.remove()}
-b.querySelector(".ok").onclick=function(){set("granted")};b.querySelector(".no").onclick=function(){set("denied")};document.body.appendChild(b)})})();
-</script>""".replace("__GA__", GA)
-
+ANALYTICS = '<script defer src="/js/insights.js?v=1" data-ga="__GA__"></script>'.replace("__GA__", GA)
 
 # Applies a stored theme choice before first paint. Never reads matchMedia, so the prerender bakes no theme in.
 # Dark is the default. A stored "light" choice is applied before first paint; the prerender bakes no theme in.

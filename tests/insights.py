@@ -1,0 +1,35 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch()
+    page = b.new_page(viewport={"width":375,"height":812})
+    def route(r):
+        url=r.request.url
+        if not url.startswith("https://victorvk.com/"):
+            return r.abort()
+        path=Path("public")/url.split("victorvk.com/")[1].split("?")[0]
+        if path.is_dir():path=path/"index.html"
+        if path.is_file():return r.fulfill(path=path)
+        r.abort()
+    page.route("**/*",route)
+    page.set_default_timeout(4500)
+    page.goto("https://victorvk.com/pt/?utm_source=linkedin&email=secret")
+    assert page.evaluate("!window.gtag")
+    page.click("#vk-no")
+    assert page.evaluate("!window.gtag")
+    page.click("#vk-options")
+    page.click("#vk-yes")
+    assert page.evaluate("!window.fbq && !window.clarity")
+    assert page.evaluate("dataLayer[2][2].page_location")== "https://victorvk.com/pt/?utm_source=linkedin"
+    page.locator('[data-ev=cv_download]').first.dispatch_event("click")
+    assert page.evaluate("dataLayer.filter(e=>e[1]==='cv_download').length")==1
+    page.goto("https://victorvk.com/work/email/")
+    assert page.evaluate("dataLayer.some(e=>e[1]==='project_view'&&e[2].project_id==='email')")
+    page.goto("https://victorvk.com/scroll/")
+    page.wait_for_function("dataLayer.some(e=>e[1]==='gallery_view')")
+    page.click("#vk-options")
+    with page.expect_navigation():
+        page.click("#vk-no")
+    assert page.evaluate("!window.gtag")
+    b.close()
