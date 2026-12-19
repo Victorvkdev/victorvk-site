@@ -16,42 +16,68 @@
   panel.setAttribute('aria-label',pt?'Privacidade':'Privacy');
   const style = document.createElement('style');
   style.textContent = `
-    #vk-privacy{position:fixed;z-index:5000;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:auto;
-      max-width:500px;max-height:80dvh;overflow:auto;padding:16px;background:#191622;color:white;
-      font:14px/1.5 system-ui;border:1px solid #75678c;border-radius:18px;box-shadow:0 6px 30px #0004}
-    #vk-privacy [hidden],#vk-privacy[hidden]{display:none!important}
-    #vk-privacy label{display:block;padding:5px 0}
-    #vk-privacy input{appearance:auto;width:16px;height:16px;vertical-align:middle}
-    #vk-privacy div{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-    #vk-privacy button{flex:1;background:#eee7ff;color:#231537;border-radius:16px;padding:9px;min-height:42px;font:600 13px system-ui}
-    #vk-options{font:12px system-ui;color:inherit;padding:10px;text-decoration:underline}
-    body>#vk-options{position:fixed;bottom:3px;left:4px;z-index:40;background:#17131e;color:white;border-radius:15px}
+    #vk-privacy{position:fixed;z-index:5000;inset:auto 8px max(10px,env(safe-area-inset-bottom));
+      box-sizing:border-box;margin:auto;max-width:414px;max-height:80dvh;overflow:auto;
+      padding:12px 14px;background:var(--bg,#14111d);color:var(--fg,#faf9fd);
+      border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;
+      box-shadow:0 5px 26px #0003;font:13px/1.45 system-ui}
+    #vk-privacy[hidden],#vk-options[hidden],#vk-info[hidden]{display:none!important}
+    #vk-privacy p{margin:0;font:inherit}
+    #vk-privacy button,#vk-options{cursor:pointer;border:none;background:none;color:inherit}
+    #vk-privacy #vk-more{font:500 12px system-ui;text-decoration:underline;text-underline-offset:3px;
+      white-space:nowrap;min-height:24px;padding:0 3px;opacity:.82}
+    #vk-info{padding-top:6px;font-size:12px}
+    #vk-info p+p{margin-top:6px}
+    #vk-privacy .vk-actions{display:flex;gap:4px;margin-top:8px}
+    #vk-privacy .vk-actions button{padding:5px 6px;min-height:36px;border-radius:20px;font:550 12px/1.2 system-ui;flex:auto}
+    #vk-privacy #vk-yes{background:#d9caff;color:#241343}
+    #vk-privacy #vk-essential{background:color-mix(in srgb,currentColor 10%,transparent)}
+    #vk-privacy button:hover,#vk-options:hover{text-decoration:underline;text-underline-offset:3px}
+    #vk-options{font:400 12px system-ui;opacity:.72;padding:6px;min-height:30px}
+    #vk-options:is(:hover,:focus-visible){opacity:1}
+    body>#vk-options{position:fixed;bottom:env(safe-area-inset-bottom);left:5px;z-index:40;
+      color:white;text-shadow:0 1px 4px black;opacity:.78}
+    @media(max-width:365px){#vk-privacy{padding:10px}#vk-privacy .vk-actions button{padding-inline:3px}}
   `;
   document.head.append(style);
-  const labels = pt ? ['Análise de tráfego, cliques e desempenho (Google Analytics)','Mapas de calor e gravação de sessões (Microsoft Clarity)','Medição de anúncios (Meta Pixel)'] :
-    ['Traffic, clicks and performance (Google Analytics)','Heatmaps and session recordings (Microsoft Clarity)','Ad measurement (Meta Pixel)'];
   const options = Object.keys(enabled).filter(k=>enabled[k]);
-  panel.innerHTML = '<p>'+(pt?'Com sua permissão, uso cookies e ferramentas opcionais para entender como você usa o portfólio. Altere sua escolha em Privacidade.':'With your permission I use optional cookies and tools to understand how you use my portfolio. Change your choice under Privacy.')+'</p>'+
-    options.map(k=>'<label><input type="checkbox" name="'+k+'"> '+labels[Object.keys(enabled).indexOf(k)]+'</label>').join('')+
-    '<div><button id="vk-yes">'+(pt?'Aceitar tudo':'Accept all')+'</button><button id="vk-no">'+(pt?'Recusar tudo':'Reject all')+'</button><button id="vk-save">'+(pt?'Salvar seleção':'Save selection')+'</button></div>';
+  const copy = pt ? [
+    'Uso cookies para analisar visitas, gravar sessões e medir anúncios.',
+    'Ler mais','Ler menos','Aceitar todos','Apenas necessários','Recusar',
+    'O site salva sua escolha neste navegador. Tanto “Apenas necessários” quanto “Recusar” mantêm as ferramentas opcionais desligadas.',
+    'Ao aceitar, o Google Analytics mede visitas, cliques e desempenho. O Microsoft Clarity cria mapas de calor e grava a navegação com o texto oculto.',
+    'O Pixel da Meta mede visualizações e cliques de contato para avaliar anúncios. Você pode mudar sua escolha em Privacidade.'
+  ] : [
+    'I use cookies to analyze visits, record sessions and measure ads.',
+    'Read more','Read less','Accept all','Essential only','Reject',
+    'This browser remembers your choice. Both “Essential only” and “Reject” keep optional tools off.',
+    'If you accept, Google Analytics measures visits, clicks and performance. Microsoft Clarity creates heatmaps and records sessions with text masked.',
+    'The Meta Pixel measures views and contact clicks for ad reporting. You can change your choice under Privacy.'
+  ];
+  panel.innerHTML = `<p>${copy[0]} <button id="vk-more" aria-expanded="false" aria-controls="vk-info">${copy[1]}</button></p>
+    <div id="vk-info" hidden>${copy.slice(6).map(t=>'<p>'+t+'</p>').join('')}</div>
+    <div class="vk-actions"><button id="vk-yes">${copy[3]}</button><button id="vk-essential">${copy[4]}</button><button id="vk-no">${copy[5]}</button></div>`;
+  const more=panel.querySelector('#vk-more'), info=panel.querySelector('#vk-info');
+  function expand(open){
+    info.hidden=!open;
+    more.setAttribute('aria-expanded',String(open));
+    more.textContent=copy[open?2:1];
+  }
+  more.onclick=()=>expand(info.hidden);
   const reopen = document.createElement('button');
   reopen.id='vk-options';
   reopen.textContent=pt?'Privacidade':'Privacy';
   (document.querySelector('footer .wrap')||document.body).append(reopen);
   document.body.append(panel);
-  const show = () => {
-    for(const k of options) panel.querySelector('[name='+k+']').checked=saved?.[k]===true;
-    panel.hidden=false;
-    reopen.hidden=true;
-  };
-  reopen.onclick=()=>{show();panel.querySelector('input').focus()};
+  const show=()=>{expand(false);panel.hidden=false;reopen.hidden=true;panel.scrollTop=0};
+  reopen.onclick=()=>{show();more.focus()};
   const close=()=>{panel.hidden=true;reopen.hidden=false};
   function load(src){
     if(!live)return;
     const s=document.createElement('script');s.src=src;s.async=true;document.head.append(s);
   }
   function save(all){
-    const next=Object.fromEntries(options.map(k=>[k,all??panel.querySelector('[name='+k+']').checked]));
+    const next=Object.fromEntries(options.map(k=>[k,all]));
     try {localStorage.setItem(key,JSON.stringify(next))} catch {}
     close();
     if(saved && options.some(k=>saved[k]===true && !next[k])){
@@ -69,7 +95,7 @@
   }
   panel.querySelector('#vk-yes').onclick=()=>save(true);
   panel.querySelector('#vk-no').onclick=()=>save(false);
-  panel.querySelector('#vk-save').onclick=()=>save();
+  panel.querySelector('#vk-essential').onclick=()=>save(false);
   function start(p){
     // These providers see the full URL. Skip unknown parameters and fragments.
     const paramsList = [...new URLSearchParams(location.search)];
