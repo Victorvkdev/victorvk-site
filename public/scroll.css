@@ -36,12 +36,12 @@ body.visual-index{overflow:hidden;background:var(--bg)}
 .rail button:disabled{opacity:.3;cursor:default}
 #counter{font:12px/1.3 var(--font-mono,monospace);white-space:nowrap;color:var(--fg-muted)}
 .meta a:hover,.rail button:enabled:hover{background:var(--accent-soft);color:var(--accent-ink)}
-.visual-index .mosaic #stream{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;scroll-snap-type:none;gap:12px;padding:0 var(--edge) 30px}
+.visual-index .mosaic #stream{display:flex;flex-flow:row wrap;align-content:flex-start;align-items:flex-start;scroll-snap-type:none;--cols:3;--gap:12px;gap:var(--gap);padding:0 var(--edge) 30px}
 /* Size tiles from the column alone. Portrait and landscape media must never size the grid. */
 .mosaic .scroll-piece{
   position:relative;
   display:block;
-  width:100%;
+  flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   min-width:0;
   min-height:0;
   height:auto;
@@ -64,7 +64,7 @@ body.visual-index{overflow:hidden;background:var(--bg)}
 #zoom img{max-height:96dvh;width:auto;max-width:100vw;height:auto;cursor:zoom-in}
 #zoom img.full{max-width:none;max-height:none;cursor:zoom-out}
 #zoom button{position:fixed;right:16px;top:16px;background:#15151d;font-size:26px;z-index:3}
-@media(max-width:900px){.intro p{display:none}.visual-index .mosaic #stream{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.intro p{display:none}.visual-index .mosaic #stream{--cols:2}}
 @media(max-width:699px){
 .visual-index #main{--edge:12px}
 .toolbar{gap:4px;padding:14px var(--edge)}
@@ -82,7 +82,7 @@ body.visual-index{overflow:hidden;background:var(--bg)}
 .meta a{font-size:12px;padding:12px}
 .meta p{font-size:13px}
 .meta small{max-width:26ch;font-size:11px}
-.visual-index .mosaic #stream{gap:6px}
+.visual-index .mosaic #stream{--gap:6px}
 .mosaic .scroll-piece{aspect-ratio:1}
 .mosaic .scroll-piece{border-radius:8px}
 .mosaic .clip .action{inset:6px 6px auto auto;width:28px;height:28px}

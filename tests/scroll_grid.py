@@ -35,7 +35,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
                             box.top < r.top-1 || box.bottom > r.bottom+1) failures.push(i);
                     }
                 });
-                return {count: cells.length, failures};
+                return {count: cells.length, failures, bounds:rects.slice(0,4).map(r=>[r.x,r.y,r.width,r.height])};
             }""")
             print(lang, width, result)
             assert result["count"] and not result["failures"]
