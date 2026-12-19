@@ -21,3 +21,11 @@ jobs:
         run: sudo apt-get install -y poppler-utils
       - name: Build and check
         run: python3 build.py
+      - name: Check gallery layout
+        run: python tests/scroll_grid.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.head_ref == 'scroll-my-work'
+        with:
+          name: grid-layout
+          path: grid-*.jpg
+          retention-days: 1

@@ -24,6 +24,8 @@
 - CV (EN, PDF): https://victorvk.com/cv/Victor-Cavalcante-CV-EN.pdf
 - CV (PT, PDF): https://victorvk.com/cv/Victor-Cavalcante-CV-PT.pdf
 
+- [Scroll My Work](https://victorvk.com/scroll/) · [PT](https://victorvk.com/pt/scroll/)
+
 ## Projects
 
 - [From 4 to 24 emails per designer per day](https://victorvk.com/work/email/) ([PT](https://victorvk.com/pt/work/email/)): The team was rebuilding HTML for every offer. I designed and built an editor where designers could focus on the campaign, preview each…
