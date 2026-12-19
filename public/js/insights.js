@@ -2,7 +2,7 @@
   'use strict';
   const ga = document.currentScript.dataset.ga;
   // Public project IDs only. Keep unavailable integrations off.
-  const clarityId = '', metaId = '';
+  const clarityId = 'zvm5j7za88', metaId = '';
   const live = ['victorvk.com','www.victorvk.com'].includes(location.hostname);
   const preview = !live && new URLSearchParams(location.search).has('vk_debug');
   if (!live && !preview) return;
@@ -78,7 +78,10 @@
       if(location.pathname.includes('/work/'))fb('track','ViewContent');
       load('https://connect.facebook.net/en_US/fbevents.js');
     }
-    if(enabled.replay && p.replay===true && !window.clarity){
+    // Suppress replays when a URL contains unreviewed query parameters.
+    const safeQuery = [...new URLSearchParams(location.search)].every(([k,v]) =>
+      /^(utm_(source|medium|campaign|content|term)|view)$/.test(k) && /^[a-z0-9_.-]{1,80}$/i.test(v));
+    if(enabled.replay && p.replay===true && safeQuery && !window.clarity){
       window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
       window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
       load('https://www.clarity.ms/tag/'+clarityId);

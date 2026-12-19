@@ -25,6 +25,8 @@ with sync_playwright() as pw:
     page.locator('[data-ev=cv_download]').first.dispatch_event("click")
     assert page.evaluate("dataLayer.filter(e=>e[1]==='cv_download').length")==1
     page.goto("https://victorvk.com/work/email/")
+    assert page.evaluate("!!window.clarity && !window.fbq")
+    assert page.locator('script[src="https://www.clarity.ms/tag/zvm5j7za88"]').count()==1
     assert page.evaluate("dataLayer.some(e=>e[1]==='project_view'&&e[2].project_id==='email')")
     page.goto("https://victorvk.com/scroll/")
     page.wait_for_function("dataLayer.some(e=>e[1]==='gallery_view')")
@@ -32,4 +34,9 @@ with sync_playwright() as pw:
     with page.expect_navigation():
         page.click("#vk-no")
     assert page.evaluate("!window.gtag")
+    assert page.evaluate("!window.clarity")
+    page.click("#vk-options")
+    page.check('input[name=analytics]')
+    page.click("#vk-save")
+    assert page.evaluate("!!window.gtag && !window.clarity")
     b.close()
