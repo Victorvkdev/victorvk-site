@@ -842,6 +842,9 @@ code { font-family: var(--font-mono); font-size: .86em; }
 .cases .case,.cases .case-body,.specs>*,.wrap>*,.numbers li{min-width:0}
 .numbers .growth{font-size:clamp(16px,4.4vw,24px)}
 }
+@media(min-width:980px) and (max-width:1140px){.nav-links a{padding-inline:7px;font-size:13px}.nav .wrap{gap:12px}}
+.nav-links [data-scroll-link]{white-space:nowrap}
+.nav-links [data-scroll-link]::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent-ink);border-radius:50%;vertical-align:middle;margin-right:6px}
 </style>
 </head>
 <body class="nav-page">
@@ -851,7 +854,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
     <a href="/pt/" class="mark"><img src="/apple-touch-icon.png" alt="" data-deco="" width="180" height="180">Victor Cavalcante</a>
     <div class="nav-links">
       <a href="/pt/#work" data-i="nav.work">Projetos</a>
-      <a href="/pt/games/" data-hub="games" data-i="nav.games">Jogos</a> <a href="/pt/lab/" data-hub="lab">Lab</a> <a href="/pt/#about" data-i="nav.about">Sobre</a>
+      <a href="/pt/scroll/" data-scroll-link="true">Scroll My Work</a> <a href="/pt/games/" data-hub="games" data-i="nav.games">Jogos</a> <a href="/pt/lab/" data-hub="lab">Lab</a> <a href="/pt/#about" data-i="nav.about">Sobre</a>
     </div>
     <div class="nav-tools">
       <div class="lang" role="group" aria-label="Idioma" data-i-aria="lang.aria">
@@ -871,7 +874,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
   </div>
   <ul class="menu-list">
     <li><a href="/pt/#work" data-i="nav.work">Projetos</a></li>
-    <li><a href="/pt/games/" data-hub="games" data-i="nav.games">Jogos</a></li><li><a href="/pt/lab/" data-hub="lab">Lab</a></li><li><a href="/pt/#about" data-i="nav.about">Sobre</a></li>
+    <li><a href="/pt/scroll/" data-scroll-link="true">Scroll My Work</a></li><li><a href="/pt/games/" data-hub="games" data-i="nav.games">Jogos</a></li><li><a href="/pt/lab/" data-hub="lab">Lab</a></li><li><a href="/pt/#about" data-i="nav.about">Sobre</a></li>
     <li><a href="/pt/#contact" data-i="nav.contact">Contato</a></li>
   </ul>
   <div class="menu-foot">

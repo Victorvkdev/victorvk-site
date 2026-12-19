@@ -646,6 +646,9 @@ code { font-family: var(--font-mono); font-size: .86em; }
 .cases .case,.cases .case-body,.specs>*,.wrap>*,.numbers li{min-width:0}
 .numbers .growth{font-size:clamp(16px,4.4vw,24px)}
 }
+@media(min-width:980px) and (max-width:1140px){.nav-links a{padding-inline:7px;font-size:13px}.nav .wrap{gap:12px}}
+.nav-links [data-scroll-link]{white-space:nowrap}
+.nav-links [data-scroll-link]::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent-ink);border-radius:50%;vertical-align:middle;margin-right:6px}
 </style>
 </head>
 <body>
@@ -657,7 +660,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
     <a href="<!--URL_HOME-->" class="mark"><img src="/apple-touch-icon.png" alt="" data-deco width="180" height="180">Victor Cavalcante</a>
     <div class="nav-links">
       <a href="#work" data-i="nav.work">Work</a>
-      <a href="/games/" data-hub="games" data-i="nav.games">Games</a> <a href="/lab/" data-hub="lab">Lab</a> <a href="#about" data-i="nav.about">About</a>
+      <a href="/scroll/" data-scroll-link="true">Scroll My Work</a> <a href="/games/" data-hub="games" data-i="nav.games">Games</a> <a href="/lab/" data-hub="lab">Lab</a> <a href="#about" data-i="nav.about">About</a>
     </div>
     <div class="nav-tools">
       <div class="lang" role="group" aria-label="Language" data-i-aria="lang.aria">
@@ -678,7 +681,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
   </div>
   <ul class="menu-list">
     <li><a href="#work" data-i="nav.work">Work</a></li>
-    <li><a href="/games/" data-hub="games" data-i="nav.games">Games</a></li><li><a href="/lab/" data-hub="lab">Lab</a></li><li><a href="#about" data-i="nav.about">About</a></li>
+    <li><a href="/scroll/" data-scroll-link="true">Scroll My Work</a></li><li><a href="/games/" data-hub="games" data-i="nav.games">Games</a></li><li><a href="/lab/" data-hub="lab">Lab</a></li><li><a href="#about" data-i="nav.about">About</a></li>
     <li><a href="#contact" data-i="nav.contact">Contact</a></li>
   </ul>
   <div class="menu-foot">
@@ -739,6 +742,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
       <div class="sec-head split">
         <div style="display:grid;gap:16px">
           <h2 id="work-h" data-i="work.title">Selected work</h2>
+          <a class="link" href="/scroll/" data-scroll-link="true">Scroll My Work ↓</a>
         </div>
         <p class="lead" data-i="work.lead">Consumer platforms, internal tools and enterprise software. Each case shows the problem, what I did and the screens.</p>
       </div>
@@ -1571,6 +1575,7 @@ function dsPage() {
 }
 
 function applyLang() {
+  document.querySelectorAll("[data-scroll-link]").forEach(a=>a.setAttribute("href", pre()+"/scroll/"));
   document.querySelectorAll("[data-hub]").forEach(a=>a.setAttribute("href",wp(a.dataset.hub)));
   document.querySelectorAll("[data-i]").forEach(function (el) {
     var v = t(el.getAttribute("data-i"));

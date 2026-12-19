@@ -559,6 +559,11 @@ async def main():
         write(out, html)
         written.append((out, lang, path_en, path_pt, "work"))
 
+    from scroll_gallery import gallery
+    import sys
+    for locale in ("en", "pt"):
+        written.append(gallery(locale, sys.modules[__name__]))
+
     # ---- 404 (noindex, no canonical, links to every page)
     links_en = "".join(f'<li><a href="{project_path(c["id"])}">{esc(c["en"]["title"])}</a></li>' for c in cases)
     links_pt = "".join(f'<li><a href="/pt{project_path(c["id"])}">{esc(c["pt"]["title"])}</a></li>' for c in cases)
@@ -588,6 +593,7 @@ async def main():
         return out
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
     sm += entry("/", "/pt/", SITE + OG["en"])
+    sm += entry("/scroll/", "/pt/scroll/")
     sm += entry("/design-system/", "/pt/design-system/")
     for c in cases:
         sm += entry(f"{project_path(c['id'])}", f"/pt{project_path(c['id'])}", SITE + c["img"] if c["img"] else None)
@@ -621,6 +627,8 @@ async def main():
 - Contact: {EMAIL}
 - CV (EN, PDF): {SITE}{CV_FILES["en"]}
 - CV (PT, PDF): {SITE}{CV_FILES["pt"]}
+
+- [Scroll My Work]({SITE}/scroll/) · [PT]({SITE}/pt/scroll/)
 
 ## Projects
 
@@ -699,4 +707,5 @@ async def main():
           f" · portrait {'on' if HAS_PORTRAIT else 'off'} · booking {'on' if BOOKING_URL else 'off'}")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
