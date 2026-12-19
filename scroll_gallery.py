@@ -16,6 +16,13 @@ def gallery(lang, build):
     description = tr('Take a break and scroll through my work. Interfaces, experiments and short videos, one swipe at a time.',
                      'Uma pausa para ver meu trabalho. Interfaces, experimentos e vídeos curtos, um deslize de cada vez.')
     rows = (ROOT / 'src/scroll.txt').read_text().strip().splitlines()
+    # Optional personal introduction: a YouTube ID and matching local poster.
+    intro_file = ROOT / 'src/scroll-intro.txt'
+    intro = intro_file.read_text().strip() if intro_file.exists() else ''
+    if intro:
+        if not re.fullmatch(r'[\w-]{11}', intro):
+            raise ValueError("Invalid introduction video ID")
+        rows.insert(0, f"{intro}|Meet Vk|Conheça o Vk")
     items = []
     for i, row in enumerate(rows):
         fields = row.split('|')
@@ -23,15 +30,19 @@ def gallery(lang, build):
         if video:
             code, en, br = fields
             assert re.fullmatch(r'[\w-]{11}',code)
-            project = 'Machick 2'
+            project = 'Victor Cavalcante' if code == intro else 'Machick 2'
             src = f'/img/scroll/{code}.jpg'
             href = f'https://www.youtube.com/shorts/{code}'
-            credit = tr('Deadpixel Studios · Capture, editing & captions by Vk', 'Deadpixel Studios · Gravação, edição e legendas por Vk')
+            if code == intro:
+                href = f'https://www.youtube.com/watch?v={code}'
+            credit = 'Product Designer · UX/UI' if code == intro else tr('Deadpixel Studios · Capture, editing & captions by Vk', 'Deadpixel Studios · Gravação, edição e legendas por Vk')
         else:
             slug, project, image, en, br = fields
             src = '/img/krowlect.webp' if image == '../krowlect' else f'/img/w/{image}.webp'
             href = '/lab/vantle/' if slug == 'lab' else f'{prefix}/work/{slug}/'
             credit = ''
+        if project == '4Play · Loyalty' and pt:
+            project = '4Play · Fidelidade'
         caption = escape(tr(en,br))
         project = escape(project)
         label = tr('Play','Reproduzir') if video else tr('Enlarge','Ampliar')
@@ -39,7 +50,7 @@ def gallery(lang, build):
         attr = f'data-video="{code}"' if video else ''
         loading = 'eager' if i < 2 else 'lazy'
         icon = '<path fill="currentColor" stroke="none" d="M7 4L20 12L7 20Z"/>' if video else '<path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/>'
-        items.append(f'''<article class="scroll-piece {'clip' if video else 'still'}" id="piece-{i+1}" {attr}>
+        items.append(f'''<article class="scroll-piece {'clip' if video else 'still'}" id="piece-{i+1-int(bool(intro))}" {attr}>
           <div class="stage"><button class="art" aria-label="{label} · {project} · {caption}">
             <img src="{src}" alt="{project} · {caption}" width="{360 if video else 1440}" height="{640 if video else 900}" loading="{loading}" decoding="async">
             <span class="action"><svg aria-hidden="true" viewBox="0 0 24 24">{icon}</svg></span>

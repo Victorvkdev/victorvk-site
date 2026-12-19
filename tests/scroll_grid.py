@@ -17,6 +17,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
     failures = []
     for lang in ("", "pt/"):
         page.goto(base + "/" + lang + "scroll/")
+        count = page.locator(".clip").count()
+        assert count >= 18
+        assert page.locator("#piece-1 h2").inner_text()=="Email Builder"
+        assert "PEGE" in page.locator("#piece-2 h2").inner_text()
+        assert "4Play" in page.locator("#piece-3 h2").inner_text()
         page.locator("#gridMode").click()
         for width in (320, 390, 768, 900, 901, 1024, 1440, 1920):
             page.set_viewport_size({"width": width, "height": 850})
@@ -56,12 +61,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
             if not lang and width==390:page.screenshot(path="grid-feed.jpg")
             page.locator("#videoMode").click()
             page.wait_for_timeout(300)
-            assert page.locator(".scroll-piece:visible").count()==18
+            assert page.locator(".scroll-piece:visible").count()==count
             assert page.locator(".still:visible").count()==0
             if not lang and width==390:page.screenshot(path="grid-video.jpg")
             page.keyboard.press("ArrowDown")
             page.wait_for_timeout(250)
-            assert page.locator("#counter").inner_text()=="02 / 18", page.url
+            assert page.locator("#counter").inner_text()==f"02 / {count}", page.url
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             page.locator("#gridMode").click()
     assert not failures,failures
