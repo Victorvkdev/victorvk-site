@@ -66,7 +66,7 @@ def gallery(lang, build):
     nav = nav.replace('data-scroll-link','aria-current="page" data-scroll-link')
     common = shell[shell.index('<script id="common">'):shell.index('</body>')]
     page=f'''<!doctype html><html lang="{build.inlang(lang)}"><head>
-    {head}{styles}<link rel="stylesheet" href="/scroll.css?v=reels3"></head>
+    {head}{styles}<link rel="stylesheet" href="/scroll.css?v=reels4"></head>
     <body class="nav-page visual-index">{nav}
     <main id="main" tabindex="-1">
       <div class="toolbar">
@@ -84,7 +84,7 @@ def gallery(lang, build):
       </div>
     </main>
     <dialog id="zoom"><button aria-label="{tr('Close','Fechar')}">×</button></dialog>
-    {common}<script defer src="/js/scroll.js?v=reels3"></script></body></html>'''
+    {common}<script defer src="/js/scroll.js?v=reels4"></script></body></html>'''
     out = path.strip('/')+'/index.html'
     build.write(out,page)
     return out,lang,'/scroll/','/pt/scroll/','work'

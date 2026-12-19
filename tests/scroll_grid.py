@@ -70,5 +70,54 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             page.locator("#gridMode").click()
     assert not failures,failures
+    # Verify interactions with external video requests isolated from CI.
+    page = browser.new_page(viewport={"width":390,"height":844}, has_touch=True)
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    errors=[]
+    page.on("pageerror", lambda err:errors.append(str(err)))
+    page.set_default_timeout(6000)
+    for lang in ("", "pt/"):
+        page.goto(base+"/"+lang)
+        for w in (320,375,390):
+            page.set_viewport_size({"width":w,"height":844})
+            page.wait_for_timeout(300)
+            assert page.locator(".nav-play").is_visible()
+            assert page.locator(".nav .wrap").evaluate("n=>n.scrollWidth<=n.clientWidth+1")
+        page.screenshot(path="grid-home.jpg")
+        page.locator(".nav-play").click()
+        page.wait_for_url("**/scroll/#piece-1")
+        assert page.locator("#stream iframe").count()==2
+        if not lang:
+            assert page.locator(".swipe-hint").count()==1
+        page.wait_for_timeout(1250)
+        assert page.locator(".swipe-hint").count()==0
+        page.locator("#piece-1 .art").dblclick()
+        assert page.locator(".like-burst span").count()>1
+        assert not page.locator("#zoom").is_visible()
+        page.keyboard.press("ArrowDown")
+        page.wait_for_timeout(700)
+        assert page.url.endswith("#piece-2"), page.url
+        page.locator("#feedMode").click()
+        assert page.url.endswith("#piece-1")
+        page.locator("#videoMode").click()
+        page.wait_for_timeout(500)
+        assert page.locator("iframe.playing").count()==1
+        assert page.locator("iframe:not(.playing)").count()==2
+        page.locator("#gridMode").click()
+        assert page.locator("iframe").count()==0
+        page.locator("#feedMode").click()
+        page.locator("#feedMode").click()
+        page.mouse.move(300,400)
+        page.mouse.down()
+        page.mouse.move(80,400,steps=5)
+        page.mouse.up()
+        page.wait_for_url(base+"/"+lang+"work/email/")
+        page.goto(base+"/"+lang+"scroll/")
+        page.mouse.move(80,400)
+        page.mouse.down()
+        page.mouse.move(300,400,steps=5)
+        page.mouse.up()
+        page.wait_for_url(base+"/"+lang)
+    assert not errors, errors
     browser.close()
     server.shutdown()

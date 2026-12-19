@@ -43,14 +43,11 @@
     var mask = new THREE.CanvasTexture(roundMask(512, 320, 20));
     var loader = new THREE.TextureLoader(), panels = [], group = new THREE.Group();
     scene.add(group);
-    var light = function () { return root.getAttribute("data-theme") === "light"; };
     ITEMS.forEach(function (it, i) {
       var g = new THREE.Group();
       var mat = new THREE.MeshBasicMaterial({ color: 0x1a1724, alphaMap: mask, transparent: true });
       var face = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
-      var rim = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.04, PH + 0.04), new THREE.MeshBasicMaterial({ color: light() ? 0xd9d3ea : 0x2c2638, alphaMap: mask, transparent: true }));
-      rim.position.z = -0.004;
-      g.add(rim); g.add(face);
+      g.add(face);
       face.userData.index = i;
       loader.load(it.src, function (t) {
         t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
@@ -58,9 +55,8 @@
         mat.map = t; mat.needsUpdate = true; wake();
       });
       group.add(g);
-      panels.push({ g: g, face: face, mat: mat, rim: rim, i: i });
+      panels.push({ g: g, face: face, mat: mat, i: i });
     });
-    d.addEventListener("vk:theme", function () { panels.forEach(function (o) { o.rim.material.color.set(light() ? 0xd9d3ea : 0x2c2638); }); wake(); });
 
     // browsing state
     var startIdx = Math.max(0, ITEMS.findIndex(function (x) { return /\/email\//.test(x.href); }));
@@ -135,7 +131,9 @@
       var sr = spacer ? spacer.getBoundingClientRect() : null, hr = host.getBoundingClientRect();
       if (sr && sr.height > 40) {
         var cy = sr.top - hr.top + sr.height / 2;
-        L.s0 = Math.min(0.9, (sr.height * 0.74 * u) / (PH * FS));
+        L.y1 = -(cy - H / 2) * u;
+        L.end = Math.min(1.09, sr.height * 0.87 * u / (PH * FS));
+        L.s0 = Math.min(L.end * 0.82, sr.height * 0.71 * u / (PH * FS));
         L.y0 = -(cy - H / 2) * u;
       }
     }
@@ -148,12 +146,12 @@
     function draw() {
       var p = REDUCE ? 1 : progress();
       state.sp += (p - state.sp) * 0.12; if (REDUCE) state.sp = 1;
-      var k = ease(state.sp / 0.55); state.k = k;
+      var k = ease(state.sp / 0.84); state.k = k;
       focus += (target - focus) * 0.14;
       state.mx += (state.tx - state.mx) * 0.06; state.my += (state.ty - state.my) * 0.06;
       camera.position.set(0, 0, L.camZ);
       camera.lookAt(0, 0, 0);
-      group.scale.setScalar(lerp(L.s0, 1, k));
+      group.scale.setScalar(lerp(L.s0, L.end || 1, k));
       group.position.y = lerp(L.y0, L.y1, k);
       panels.forEach(function (o) {
         var rel = wrap(o.i - focus), ar = Math.abs(rel), a = rel * STEP, near = Math.max(0, 1 - ar);
@@ -164,7 +162,6 @@
         var shade = 1 - Math.min(1, ar) * 0.42 - Math.max(0, ar - 1) * 0.12 + (o.i === hover && ar > 0.5 ? 0.15 : 0);
         o.mat.color.setScalar(o.mat.map ? Math.max(0.25, Math.min(1, shade)) : 0.1);
         o.mat.opacity = Math.max(0, 1 - Math.max(0, ar - 2.2) * 1.1); // gone before the loop seam (N/2 away)
-        o.rim.material.opacity = o.mat.opacity;
         o.g.visible = o.mat.opacity > 0.02;
       });
       hero.style.setProperty("--fan", k.toFixed(3));
@@ -172,7 +169,7 @@
       renderer.render(scene, camera);
     }
     var running = false, visible = true, raf = 0, aliveUntil = performance.now() + 1500;
-    function settled() { return Math.abs(progress() - state.sp) < 0.0008 && Math.abs(target - focus) < 0.002 && Math.abs(state.tx - state.mx) < 0.002 && Math.abs(state.ty - state.my) < 0.002; }
+    function settled() { return Math.abs((REDUCE ? 1 : progress()) - state.sp) < 0.0008 && Math.abs(target - focus) < 0.002 && Math.abs(state.tx - state.mx) < 0.002 && Math.abs(state.ty - state.my) < 0.002; }
     function loop(now) { if (!running) return; draw(); if (now > aliveUntil && settled()) { running = false; return; } raf = requestAnimationFrame(loop); }
     function wake() { aliveUntil = Math.max(aliveUntil, performance.now() + 600); start(); }
     function start() { if (running || !visible || d.hidden) return; running = true; raf = requestAnimationFrame(loop); }
@@ -182,7 +179,7 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? wake() : stop(); }).observe(hero);
     d.addEventListener("visibilitychange", function () { d.hidden ? stop() : wake(); });
     draw();
-    hero.classList.add("gl-ready");
+    hero.classList.add("gl-ready"); layout();
     var fb = hero.querySelector(".hero-fallback"); if (fb) setTimeout(function () { fb.remove(); }, 1000);
     wake();
   }
