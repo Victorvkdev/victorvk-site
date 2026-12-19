@@ -16,15 +16,15 @@
 <meta property="og:title" content="Page not found | Victor Cavalcante">
 <meta property="og:description" content="This page does not exist.">
 <meta property="og:url" content="https://victorvk.com/">
-<meta property="og:image" content="https://victorvk.com/og/home-en.jpg?v=49b36f28">
+<meta property="og:image" content="https://victorvk.com/og/home-en.jpg?v=0c0d91f2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Victor Cavalcante, Product Designer (UX/UI) &amp; Front-end Developer">
+<meta property="og:image:alt" content="Victor Cavalcante, Product Designer (UX/UI)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | Victor Cavalcante">
 <meta name="twitter:description" content="This page does not exist.">
-<meta name="twitter:image" content="https://victorvk.com/og/home-en.jpg?v=49b36f28">
+<meta name="twitter:image" content="https://victorvk.com/og/home-en.jpg?v=0c0d91f2">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -337,7 +337,7 @@ dialog#menu[open] { animation: menuIn var(--dur-slow) var(--ease-out); }
 .hero-bottom .lead { font-size: 15.5px; max-width: 52ch; }
 .hero-bottom > * { transform: translateY(calc(var(--fan, 0) * 24px)); opacity: calc(1 - var(--fan, 0) * 1.8); }
 .browse .hero-bottom .btn-row, .browse .hero-bottom .lead, .browse .hero-bottom .status { pointer-events: none; }
-.hero-bottom .cta-cv { display: none; }
+.hero-bottom .cta-cv { display: inline-flex; }
 .hero-bottom .left { display: grid; gap: 12px; justify-items: start; }
 .hero-cap { position: absolute; left: 0; right: 0; top: clamp(90px, 13vh, 130px); text-align: center; padding: 0 var(--gutter); opacity: calc((var(--fan, 0) - .55) * 3); transform: translateY(calc((1 - var(--fan, 0)) * 24px)); pointer-events: none; }
 .browse .hero-cap p { pointer-events: auto; }
@@ -781,11 +781,68 @@ code { font-family: var(--font-mono); font-size: .86em; }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+ 
+.clients,.credit{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.clients{padding-block:36px;letter-spacing:-.02em}
+.clients span{width:100%;font-size:14px;color:var(--fg-muted)}
+.clients strong{font-size:clamp(16px,1.6vw,22px)}
+.numbers a{display:grid;gap:14px;text-decoration:none}
+.numbers a span,.portal p,.index-block p{color:var(--fg-muted);line-height:1.5}
+.numbers a span{font-size:14px}
+.numbers .growth{font-size:clamp(18px,2.8vw,40px);letter-spacing:-.05em}
+.portals{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:64px}
+.portal img{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:18px}
+.portal h2{margin:20px 0 8px}
+.index-block{margin:64px 0}
+.index-block h2,.index-block p{margin-bottom:20px}
+.credit{border-top:1px solid var(--line);padding-block:20px}
+.credit:hover,.portal:hover h2,.numbers a:hover b{color:var(--accent-ink)}
+#cases .case:nth-child(-n+3) .kind{color:var(--accent-ink)}
+@media(min-width:1100px){#cases .case:first-child{grid-column:span 2;display:grid;grid-template-columns:1.22fr 1fr;align-items:center}#cases .case:first-child .thumb{aspect-ratio:1.1}#cases .case:first-child h3{font-size:clamp(24px,2.6vw,40px)}}
+
+/* Keep the first frame readable while WebGL is loading or unavailable. */
+.hero-top > *, .hero-bottom, .hero-fallback {animation:none}
+.hero:not(.gl-ready) .hero-now button {visibility:hidden}
+.hero:not(.gl-ready) .hero-now .count {display:none}
+.hero-now a {max-width:min(52vw,36ch)}
+.hero:not(.gl-ready) {height:auto}
+.hero:not(.gl-ready) .hero-stage {height:auto;min-height:100svh;grid-template-rows:auto minmax(240px,1fr) auto auto}
+.hero-fallback img {min-width:0;flex-shrink:0}
+.cp-head, .ds-sec {grid-template-columns:minmax(0,1fr)}
+.cp-head + .cases {margin-top:clamp(36px,5vw,72px)}
+.cp-head h1,.index-block h2,.ds-sec h2,.credit,.more a,.case-body,.cp .case h3 {overflow-wrap:anywhere}
+.cp .cases {grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.cp .cases .case{min-width:0}
+.cp .cases .thumb img{aspect-ratio:616/353;object-fit:cover}
+.ds-sec>* {min-width:0;max-width:100%}
+.ds-sec pre,.ds-sec table,.ds-sec .btn-row {overflow-x:auto}
+@media(max-width:699px){
+  .hero-top{padding-top:16px;gap:12px}
+  .hero h1{font-size:clamp(31px,8.5vw,46px)}
+  .hero .role{font-size:14px}
+  .hero-bottom .lead{font-size:14px}
+  .hero-bottom .btn-row {gap:8px}
+  .hero-bottom .btn{font-size:14px;padding-inline:14px}
+  .hero-fallback img:nth-child(2){width:74vw;height:auto}
+  .hero-fallback img:not(:nth-child(2)){width:58vw;height:auto}
+  .hero-now a{max-width:49vw}
+  .hero-stage{height:auto;min-height:100svh;grid-template-rows:auto minmax(200px,1fr) auto auto}
+  .cp-head h1,.index-block h2{font-size:clamp(32px,9vw,45px)}
+  .ds-sec {overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){.hero-fallback,.hero-gl{transition:none}}
+@media(max-width:699px){
+#cases,.cases,.sec-head,.portals,.spec-table,.specs,.about,.numbers ul,.layers,.case-body,.cp-head,.more ul{min-width:0}
+#cases,.cp .cases,.more ul{grid-template-columns:minmax(0,1fr)}
+.wrap h2,.wrap h3,.hero-bottom,.index-block,.cp .more,.spec-table dd{overflow-wrap:anywhere}
+.cases .case,.cases .case-body,.specs>*,.wrap>*,.numbers li{min-width:0}
+.numbers .growth{font-size:clamp(16px,4.4vw,24px)}
+}
 </style>
 <style>.nf{padding-block:clamp(56px,9vw,104px)}.nf .lv{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent-ink)}.nf .lv::before{content:"";width:6px;height:6px;background:var(--highlight);transform:rotate(45deg)}.nf h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 14px;max-width:16ch}.nf .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}.nf ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}</style></head>
 <body><main id="main" class="wrap nf">
 <span class="lv">LV ?? · 404</span><h1>You found a hidden room.</h1>
 <p class="lead">This page does not exist, but every other level does. · <span lang="pt-BR">Você achou uma sala secreta: esta página não existe.</span></p>
 <p class="btn-row"><a class="btn btn-primary" href="/">Back to home <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn-ghost" href="/pt/" lang="pt-BR">Voltar ao início (PT)</a></p>
-<div class="cols"><div><h2 style="font-size:20px">Work</h2><ul><li><a href="/work/4play/">4Play platform</a></li><li><a href="/work/pagol/">Pagol platform</a></li><li><a href="/work/email/">Multi-brand Email Builder</a></li><li><a href="/work/crm/">Loyalty and gamification hub</a></li><li><a href="/work/123/">123 Bet mobile</a></li><li><a href="/work/betlegal/">Bet Legal transparency dashboard</a></li><li><a href="/work/ds/">Design systems for 13+ products</a></li><li><a href="/work/cool/">Cooldecode</a></li><li><a href="/work/orra/">Orra Ring</a></li><li><a href="/work/tinker/">Tinker</a></li></ul></div><div lang="pt-BR"><h2 style="font-size:20px">Projetos</h2><ul><li><a href="/pt/work/4play/">Plataforma 4Play</a></li><li><a href="/pt/work/pagol/">Plataforma Pagol</a></li><li><a href="/pt/work/email/">Email Builder multimarca</a></li><li><a href="/pt/work/crm/">Hub de fidelidade e gamificação</a></li><li><a href="/pt/work/123/">123 Bet mobile</a></li><li><a href="/pt/work/betlegal/">Painel de transparência Bet Legal</a></li><li><a href="/pt/work/ds/">Design systems para 13+ produtos</a></li><li><a href="/pt/work/cool/">Cooldecode</a></li><li><a href="/pt/work/orra/">Orra Ring</a></li><li><a href="/pt/work/tinker/">Tinker</a></li></ul></div></div>
+<div class="cols"><div><h2 style="font-size:20px">Work</h2><ul><li><a href="/work/email/">From 4 to 24 emails per designer per day</a></li><li><a href="/work/infatec/">Infatec · Education and public health</a></li><li><a href="/work/crm/">Loyalty across three brands</a></li><li><a href="/work/4play/">4Play platform</a></li><li><a href="/work/pagol/">Pagol · Rethinking loyalty</a></li><li><a href="/work/123/">123 Bet mobile</a></li><li><a href="/work/betlegal/">Bet Legal transparency dashboard</a></li><li><a href="/work/ds/">Infatec · Design systems</a></li><li><a href="/games/">Before products, there were games</a></li><li><a href="/work/machick-2/">Machick 2 · Reaching players worldwide</a></li><li><a href="/work/krowlect/">Krowlect · The Raven King</a></li><li><a href="/lab/">Lab</a></li><li><a href="/work/tinker/">Tinker</a></li><li><a href="/work/orra/">Orra Ring</a></li><li><a href="/work/cool/">Cooldecode</a></li></ul></div><div lang="pt-BR"><h2 style="font-size:20px">Projetos</h2><ul><li><a href="/pt/work/email/">De 4 para 24 e-mails por designer por dia</a></li><li><a href="/pt/work/infatec/">Infatec · Educação e saúde pública</a></li><li><a href="/pt/work/crm/">Fidelidade em três marcas</a></li><li><a href="/pt/work/4play/">Plataforma 4Play</a></li><li><a href="/pt/work/pagol/">Pagol · Repensando a fidelidade</a></li><li><a href="/pt/work/123/">123 Bet mobile</a></li><li><a href="/pt/work/betlegal/">Painel de transparência Bet Legal</a></li><li><a href="/pt/work/ds/">Infatec · Sistemas de design</a></li><li><a href="/pt/games/">Antes dos produtos, vieram os jogos</a></li><li><a href="/pt/work/machick-2/">Machick 2 · Divulgação internacional</a></li><li><a href="/pt/work/krowlect/">Krowlect · O Rei Corvo</a></li><li><a href="/pt/lab/">Laboratório</a></li><li><a href="/pt/work/tinker/">Tinker</a></li><li><a href="/pt/work/orra/">Orra Ring</a></li><li><a href="/pt/work/cool/">Cooldecode</a></li></ul></div></div>
 </main></body></html>
