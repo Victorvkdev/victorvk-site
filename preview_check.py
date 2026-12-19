@@ -19,10 +19,15 @@ with sync_playwright() as p:
   for w in [320,375,390,430,768,1024,1280,1440,1920]:
    pg.set_viewport_size({'width':w,'height':900})
    diff=pg.evaluate('document.documentElement.scrollWidth-innerWidth')
-   if diff>1: print('overflow',path,w,diff)
+   if diff>1: print('overflow',path,w,diff,pg.evaluate("Array.from(document.querySelectorAll('main *')).filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,5).map(x=>x.tagName+'.'+x.className)"))
    if path in ['/','/pt/','/games/'] and w in [390,1440]:
+    pg.wait_for_timeout(550)
     pg.screenshot(path='../vk'+path.replace('/','')+str(w)+'.jpg',quality=68)
-  if path=='/':print(pg.locator('body').inner_text()[:780])
+  if path=='/':
+   pg.set_viewport_size({'width':1440,'height':980})
+   pg.locator('#work').scroll_into_view_if_needed()
+   pg.wait_for_timeout(400)
+   pg.screenshot(path='../vkwork.jpg',quality=72)
  print('errors',errors)
  b.close()
 srv.shutdown()

@@ -125,7 +125,7 @@ function hubPage(id){
  ]:[
  ["Tinker",pt?"Conceito · Console portátil":"Concept · Handheld",byId("tinker").img,wp("tinker")],
  ["Orra Ring",pt?"Conceito · Anel inteligente":"Concept · Smart ring",byId("orra").img,wp("orra")],
- ["Vantle Card",pt?"Conceito · Finanças":"Concept · Finance","/img/w/hero/vantle.webp","/lab/vantle/"],
+ ["Vantle Card",pt?"Conceito · Finanças":"Concept · Finance","/img/w/lab-vantle.webp","/lab/vantle/"],
  ["Cooldecode",pt?"Blog bilíngue":"Bilingual blog",byId("cool").img,wp("cool")]];
  return '<header class="cp-head"><span class="eyebrow">'+d.kind+'</span><h1>'+d.title+'</h1><p class="lead">'+d.sum+'</p></header><div class="cases">'+entries.map(x=>'<a class="case" href="'+x[3]+'"><div class="thumb"><img src="'+x[2]+'" width="616" height="353" alt="'+esc(x[0])+'"></div><div class="case-body"><span class="kind">'+x[1]+'</span><h3>'+x[0]+' ↗</h3></div></a>').join("")+'</div>'+(games?'<section class="index-block"><p class="eyebrow">Eclipse · Iamandu Studios</p><h2>'+(pt?"Escolha do público na BGS 2023":"Audience choice at BGS 2023")+'</h2><a class="link" href="https://www.instagram.com/p/CyhGfGlL0EM/">IGN · '+(pt?"Melhor Jogo Indie":"Best Indie Game")+' ↗</a></section>'+creatorIndex():"");
 }
