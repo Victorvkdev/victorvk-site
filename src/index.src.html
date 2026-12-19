@@ -1385,7 +1385,7 @@ function renderCases() {
       : '<div class="thumb"><div class="phones">' + (c.phones || []).map(phoneImg).join("") + "</div></div>";
     return '<a class="case" id="case-' + c.id + '" href="' + wp(c.id) + '" data-ev="case_open" data-id="' + c.id + '">' + thumb +
       '<div class="case-body"><span class="kind">' + esc(shortKind(d.kind)) + "</span><h3>" + esc(d.title) + '</h3><p class="res">' + esc(d.res) + "</p>" +
-      '<span class="go">' + esc(t("go")) + '</span></div></a>';
+      '<span class="go">' + esc(lang === "pt" ? "Ler o estudo de caso" : "Read case study") + '</span></div></a>';
   }).join("");
 }
 
@@ -1535,7 +1535,7 @@ function dsPage() {
     T("The green dot is decoration; the text carries the meaning. Links keep an underline.", "O ponto verde é decoração; o texto carrega o significado. Links mantêm o sublinhado."));
   var cc = byId("tinker");
   h += comp("card", T("Case card", "Card de projeto"),
-    '<div class="cases" style="grid-template-columns:minmax(0,420px)"><a class="case" href="' + wp("tinker") + '"><div class="thumb"><img src="' + cc.img + '" alt="' + esc(cc.alt[lang]) + '" width="' + cc.w + '" height="' + cc.h + '" loading="lazy" decoding="async"></div><div class="case-body"><span class="kind">' + esc(shortKind(cc[lang].kind)) + "</span><h3>Tinker</h3><p class=\"res\">" + esc(cc[lang].res) + '</p><span class="go">' + esc(t("go")) + '</span></div></a></div>',
+    '<div class="cases" style="grid-template-columns:minmax(0,420px)"><a class="case" href="' + wp("tinker") + '"><div class="thumb"><img src="' + cc.img + '" alt="' + esc(cc.alt[lang]) + '" width="' + cc.w + '" height="' + cc.h + '" loading="lazy" decoding="async"></div><div class="case-body"><span class="kind">' + esc(shortKind(cc[lang].kind)) + "</span><h3>Tinker</h3><p class=\"res\">" + esc(cc[lang].res) + '</p><span class="go">' + esc(lang === "pt" ? "Ler o estudo de caso" : "Read case study") + '</span></div></a></div>',
     T("Image first, then context, title, one-line result and a single action. The whole card is one link.", "Imagem primeiro, depois contexto, título, resultado em uma linha e uma ação. O card inteiro é um link só."),
     T("Nested links or buttons inside the card; a result longer than two lines.", "Links ou botões dentro do card; resultado com mais de duas linhas."),
     T("One tab stop per card, the title is the accessible name, images carry real alt text.", "Uma parada de tab por card, o título é o nome acessível, as imagens têm alt real."));

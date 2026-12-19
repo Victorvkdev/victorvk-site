@@ -1,9 +1,9 @@
 # Victor "Vk" Cavalcante
 
-> Product designer (UX/UI) and front-end developer based in Brazil (UTC-3), open to remote roles. 6+ years of experience in product design and UI/UX, with a game design background. Designs flows, design systems and gamification, and builds the front-end (React, Next.js, TypeScript).
+> Product Designer (UX/UI) in Brazil (UTC−3). 6+ years in digital design, including 4+ in product design. Research, enterprise software, loyalty systems, games and AI-assisted prototyping.
 
 - Contact: hello@victorvk.com
-- Languages: Portuguese (native), English (C1, EF SET certified)
+- Languages: Portuguese (native), English (C1, EF SET certified), Spanish (intermediate)
 
 ## Pages
 
@@ -13,12 +13,12 @@
 
 ## Freelance
 
-- Also open to freelance product design and front-end projects. Contact: hello@victorvk.com
+- Also open to freelance product design and AI-assisted prototyping projects. Contact: hello@victorvk.com
 
 ## Hire me
 
-- Roles: Product Designer (UX/UI), Front-end Developer
-- Time zone: UTC-3 (full overlap with US Eastern hours, about 4 h with Central Europe)
+- Roles: Product Designer (UX/UI), UX/UI Designer, Visual Designer
+- Time zone: UTC-3 (flexible overlap with US and European teams)
 - Contract: full-time via EOR or as a contractor
 - Contact: hello@victorvk.com
 - CV (EN, PDF): https://victorvk.com/cv/Victor-Cavalcante-CV-EN.pdf
@@ -26,13 +26,18 @@
 
 ## Projects
 
+- [From 4 to 24 emails per designer per day](https://victorvk.com/work/email/) ([PT](https://victorvk.com/pt/work/email/)): The team was rebuilding HTML for every offer. I designed and built an editor where designers could focus on the campaign, preview each…
+- [Infatec · Education and public health](https://victorvk.com/work/infatec/) ([PT](https://victorvk.com/pt/work/infatec/)): How do you design for people who use the same system once a year and those who spend all day in it? I led four designers working on public…
+- [Loyalty across three brands](https://victorvk.com/work/crm/) ([PT](https://victorvk.com/pt/work/crm/)): Loyalty and gamification screens for three brands, built from scratch as 12+ templated sections on the CRM platform: club hub, missions…
 - [4Play platform](https://victorvk.com/work/4play/) ([PT](https://victorvk.com/pt/work/4play/)): Home, casino, live casino, bonuses, deposit, sports, blog and location check for a regulated brand, improved in cycles of research…
-- [Pagol platform](https://victorvk.com/work/pagol/) ([PT](https://victorvk.com/pt/work/pagol/)): Pagol shares the 4Play design system but has its own identity and audience. I adapted the components to the brand, moved sports to a light…
-- [Multi-brand Email Builder](https://victorvk.com/work/email/) ([PT](https://victorvk.com/pt/work/email/)): An internal tool that lets the marketing team build on-brand emails for three consumer brands without rewriting HTML each time. I designed…
-- [Loyalty and gamification hub](https://victorvk.com/work/crm/) ([PT](https://victorvk.com/pt/work/crm/)): Loyalty and gamification screens for three brands, built from scratch as 12+ templated sections on the CRM platform: club hub, missions…
+- [Pagol · Rethinking loyalty](https://victorvk.com/work/pagol/) ([PT](https://victorvk.com/pt/work/pagol/)): My first plan was to reuse 4Play’s club. Behavioral research showed that Pagol customers had different expectations about what a reward…
 - [123 Bet mobile](https://victorvk.com/work/123/) ([PT](https://victorvk.com/pt/work/123/)): A mobile-first product for 123 Bet with 60+ screens: home, casino, live casino, sign-up, deposit and withdrawal by card, instant payment…
 - [Bet Legal transparency dashboard](https://victorvk.com/work/betlegal/) ([PT](https://victorvk.com/pt/work/betlegal/)): A redesign of bet-legal.org as a dashboard where a player can check whether a betting site is authorized before depositing.
-- [Design systems for 13+ products](https://victorvk.com/work/ds/) ([PT](https://victorvk.com/pt/work/ds/)): I led four designers building tokens and component libraries for mobile apps, websites and enterprise software in education, construction…
-- [Cooldecode](https://victorvk.com/work/cool/) ([PT](https://victorvk.com/pt/work/cool/)): A bilingual study blog I publish every weekday, on front-end, back-end and AI. No login.
-- [Orra Ring](https://victorvk.com/work/orra/) ([PT](https://victorvk.com/pt/work/orra/)): Orra is a smart ring I made up to plan a launch from start to finish: who it's for, what the page has to answer, how the 3D story moves…
+- [Infatec · Design systems](https://victorvk.com/work/ds/) ([PT](https://victorvk.com/pt/work/ds/)): I led four designers building tokens and component libraries for mobile apps, websites and enterprise software in education, construction…
+- [Before products, there were games](https://victorvk.com/games/) ([PT](https://victorvk.com/pt/games/)): Games taught me to pay attention to the moment someone hesitates. I still look for it when designing forms, rewards and onboarding.
+- [Machick 2 · Reaching players worldwide](https://victorvk.com/work/machick-2/) ([PT](https://victorvk.com/pt/work/machick-2/)): I worked with the team at Deadpixel Studios and collaborated with Vsoo Games on pre-launch promotion. My work connected playtesting, store…
+- [Krowlect · The Raven King](https://victorvk.com/work/krowlect/) ([PT](https://victorvk.com/pt/work/krowlect/)): A medieval idle game I designed, illustrated and built independently with AI-assisted development.
+- [Lab](https://victorvk.com/lab/) ([PT](https://victorvk.com/pt/lab/)): Experiments in visual direction, interaction and functional prototyping. Explore the concepts and try the live pages.
 - [Tinker](https://victorvk.com/work/tinker/) ([PT](https://victorvk.com/pt/work/tinker/)): Tinker is a handheld I made up for people whose favorite games come from small creators. The page had to make a product nobody can touch…
+- [Orra Ring](https://victorvk.com/work/orra/) ([PT](https://victorvk.com/pt/work/orra/)): Orra is a smart ring I made up to plan a launch from start to finish: who it's for, what the page has to answer, how the 3D story moves…
+- [Cooldecode](https://victorvk.com/work/cool/) ([PT](https://victorvk.com/pt/work/cool/)): A bilingual study blog with short lessons on front-end development, back-end development and AI.
