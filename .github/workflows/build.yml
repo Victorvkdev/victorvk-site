@@ -3,7 +3,7 @@ name: Build
 on:
   pull_request:
   push:
-    branches: [main, dev, scroll-my-work]
+    branches: [main, dev]
 
 jobs:
   build:
@@ -21,13 +21,3 @@ jobs:
         run: sudo apt-get install -y poppler-utils
       - name: Build and check
         run: python3 build.py
-
-      - name: Scroll interaction checks
-        if: github.ref_name == 'scroll-my-work'
-        run: python qa_scroll.py
-      - uses: actions/upload-artifact@v4
-        if: always() && github.ref_name == 'scroll-my-work'
-        with:
-          name: scroll-checks
-          path: qa*.jpg
-          retention-days: 1

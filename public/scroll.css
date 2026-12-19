@@ -39,7 +39,7 @@ body.visual-index{overflow:hidden;background:var(--bg)}
 .visual-index .mosaic #stream{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;scroll-snap-type:none;gap:12px;padding:0 var(--edge) 30px}
 .mosaic .scroll-piece{display:block;height:auto;padding:0;aspect-ratio:4/3}
 .mosaic .stage{height:100%;border-radius:12px}
-.mosaic .still img{object-fit:cover}
+.mosaic .still img{object-fit:contain}
 .mosaic .meta,.mosaic .rail,.mosaic .still .action{display:none}
 .mosaic .clip .action{width:34px;height:34px;inset:10px 10px auto auto;transform:none}
 .mosaic .clip .action svg{width:18px;height:18px}
@@ -68,7 +68,7 @@ body.visual-index{overflow:hidden;background:var(--bg)}
 .meta p{font-size:13px}
 .meta small{max-width:26ch;font-size:11px}
 .visual-index .mosaic #stream{gap:6px}
-.mosaic .scroll-piece{aspect-ratio:4/5}
+.mosaic .scroll-piece{aspect-ratio:1}
 .mosaic .stage{border-radius:8px}
 .mosaic .clip .action{inset:6px 6px auto auto;width:28px;height:28px}
 }
