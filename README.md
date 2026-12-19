@@ -2,10 +2,10 @@
 
 ![victorvk.com](public/og/home-en.jpg)
 
-Portfolio site of Victor "Vk" Cavalcante, product designer and front-end developer.
+Portfolio site of Victor "Vk" Cavalcante, Product Designer (UX/UI).
 **Live:** [victorvk.com](https://victorvk.com) · [Português](https://victorvk.com/pt/)
 
-A static site with no framework at runtime. One source file holds the content, styles and scripts, and `src/tokens.css` holds the design tokens;
+A static site with no framework at runtime. `src/index.src.html` and `src/portfolio.js` hold the content, styles and scripts, and `src/tokens.css` holds the design tokens;
 a Python build renders every page in a headless browser, checks it, and writes plain HTML to `public/`.
 Cloudflare serves `public/` and a small Worker handles the API for the game.
 

@@ -63,7 +63,7 @@
     d.addEventListener("vk:theme", function () { panels.forEach(function (o) { o.rim.material.color.set(light() ? 0xd9d3ea : 0x2c2638); }); wake(); });
 
     // browsing state
-    var startIdx = Math.max(0, ITEMS.findIndex(function (x) { return /\/orra\//.test(x.href); }));
+    var startIdx = Math.max(0, ITEMS.findIndex(function (x) { return /\/email\//.test(x.href); }));
     var focus = startIdx, target = startIdx, hover = -1;
     var now = d.getElementById("hero-now"), nowLink = now && now.querySelector("a"), nowCount = now && now.querySelector(".count");
     function mod(x) { return ((x % N) + N) % N; }

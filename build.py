@@ -26,6 +26,12 @@ PUB = os.path.join(ROOT, "public")
 SRC_PATH = os.path.join(ROOT, "src", "index.src.html")
 CV_DIR = os.path.join(ROOT, "src", "cv")
 SRC = open(SRC_PATH, encoding="utf-8").read()
+with open(os.path.join(ROOT, "src", "portfolio.js"), encoding="utf-8") as data:
+    SRC = SRC.replace("/*@PORTFOLIO@*/", data.read())
+
+def project_path(cid):
+    return f"/{cid}/" if cid in ("games", "lab") else f"/work/{cid}/"
+
 TOKENS_PATH = os.path.join(ROOT, "src", "tokens.css")
 TOKENS_CSS = open(TOKENS_PATH, encoding="utf-8").read()
 
@@ -62,26 +68,26 @@ BLACKLIST_CS = [r"\bTODO\b", r"\bTBD\b"]
 
 HOME = {
     "en": {
-        "title": "Victor Cavalcante (Vk) · Product Designer (UX/UI) & Front-end Developer, Remote",
-        "desc": "Product designer (UX/UI) and front-end developer from Brazil, open to remote roles. 6+ years of experience in product design and UI/UX. Case studies, CV and design system.",
+        "title": "Victor Cavalcante (Vk) · Product Designer (UX/UI), Remote",
+        "desc": "Product designer (UX/UI) from Brazil, open to remote roles. 6+ years in digital design, including 4+ in Product Design and UX/UI. Case studies, CV and design system.",
         "locale": "en_US", "back": "All work", "case": "case study",
-        "og_alt": "Victor Cavalcante, Product Designer (UX/UI) & Front-end Developer",
-        "role": "Product Designer (UX/UI) & Front-end Developer · Remote from Brazil",
-        "h1": "Hi, I'm Vk. I design experiences, from research to release.",
+        "og_alt": "Victor Cavalcante, Product Designer (UX/UI)",
+        "role": "Product Designer (UX/UI) · Remote from Brazil",
+        "h1": "I turn ideas into working digital products.",
         "booking": "Book a 30-min call",
-        "portrait_alt": "Victor “Vk” Cavalcante", "hud": ["Vk", "Brazil", "UTC-3", "English C1"], "chip": "design → code",
-        "services": ["Flow Audit", "Product design & UX research", "Conversion & onboarding", "Design systems & front-end", "Gamification & retention"],
+        "portrait_alt": "Victor “Vk” Cavalcante", "hud": ["Vk", "Brazil", "UTC-3", "English C1"], "chip": "design → prototype",
+        "services": ["Flow Audit", "Product design & UX research", "Conversion & onboarding", "Design systems & prototyping", "Gamification & retention"],
     },
     "pt": {
-        "title": "Victor Cavalcante (Vk) · Product Designer (UX/UI) & Front-end Developer, remoto",
-        "desc": "Product designer (UX/UI) e front-end developer no Brasil, aberto a vagas remotas. Mais de 6 anos de experiência em product design e UI/UX. Estudos de caso, CV e design system.",
+        "title": "Victor Cavalcante (Vk) · Product Designer (UX/UI), remoto",
+        "desc": "Product designer (UX/UI) no Brasil, aberto a vagas remotas. Mais de 6 anos em design digital, com 4+ em Product Design e UX/UI. Estudos de caso, CV e design system.",
         "locale": "pt_BR", "back": "Todos os projetos", "case": "estudo de caso",
-        "og_alt": "Victor Cavalcante, Product Designer (UX/UI) & Front-end Developer",
-        "role": "Product Designer (UX/UI) & Front-end Developer · Remoto, do Brasil",
-        "h1": "Oi, eu sou o Vk. Crio experiências, da pesquisa ao lançamento.",
+        "og_alt": "Victor Cavalcante, Product Designer (UX/UI)",
+        "role": "Product Designer (UX/UI) · Remoto, do Brasil",
+        "h1": "Transformo ideias em produtos digitais funcionais.",
         "booking": "Agendar conversa de 30 min",
         "portrait_alt": "Victor “Vk” Cavalcante", "hud": ["Vk", "Brasil", "UTC-3", "Inglês C1"], "chip": "design → código",
-        "services": ["Flow Audit", "Design de produto e pesquisa de UX", "Conversão e onboarding", "Design systems e front-end", "Gamificação e retenção"],
+        "services": ["Flow Audit", "Design de produto e pesquisa de UX", "Conversão e onboarding", "Design systems e prototipagem", "Gamificação e retenção"],
     },
 }
 
@@ -112,13 +118,13 @@ def person_node():
     return {
         "@type": "Person", "@id": SITE + "/#person", "name": NAME,
         "alternateName": ["Vk Cavalcante", "Victor Cavalcante"], "url": SITE + "/", "email": EMAIL,
-        "image": SITE + (PORTRAIT if HAS_PORTRAIT else OG["en"]), "jobTitle": "Product Designer (UX/UI) & Front-end Developer",
-        "description": "Product designer (UX/UI) and front-end developer from Brazil with 6+ years of experience in product design and UI/UX. Designs and builds products people come back to.",
+        "image": SITE + (PORTRAIT if HAS_PORTRAIT else OG["en"]), "jobTitle": "Product Designer (UX/UI)",
+        "description": "Product designer (UX/UI) from Brazil with 6+ years in digital design, including 4+ in Product Design and UX/UI. Designs and builds products people come back to.",
         "address": {"@type": "PostalAddress", "addressCountry": "BR"},
-        "knowsLanguage": ["pt-BR", "en"], "sameAs": SAME_AS,
+        "knowsLanguage": ["pt-BR", "en", "es"], "sameAs": SAME_AS,
         "knowsAbout": ["Product design", "UX design", "UX research", "User-centered design", "Conversion rate optimization", "Onboarding",
                        "UI design", "Mobile app design", "Web design", "Prototyping", "Usability testing", "Accessibility",
-                       "Design systems", "Gamification", "CRM", "Front-end development", "React", "Next.js", "Figma"],
+                       "Design systems", "Gamification", "CRM", "AI-assisted prototyping", "Game design", "Figma"],
     }
 
 
@@ -132,8 +138,8 @@ def home_jsonld(lang, faqs):
          "name": cfg["title"], "description": cfg["desc"], "inLanguage": inlang(lang),
          "isPartOf": {"@id": SITE + "/#website"}, "mainEntity": {"@id": SITE + "/#person"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + OG[lang], "width": 1200, "height": 630}},
-        {"@type": "Service", "@id": SITE + "/#service", "name": NAME + " · Product design & front-end",
-         "serviceType": "Product design, UX and front-end development", "url": SITE + "/",
+        {"@type": "Service", "@id": SITE + "/#service", "name": NAME + " · Product design & prototyping",
+         "serviceType": "Product design, UX and AI-assisted prototyping", "url": SITE + "/",
          "provider": {"@id": SITE + "/#person"}, "areaServed": "Worldwide", "availableLanguage": ["English", "Portuguese"],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in cfg["services"]]}},
@@ -182,8 +188,8 @@ b.querySelector(".ok").onclick=function(){set("granted")};b.querySelector(".no")
 # Dark is the default. A stored "light" choice is applied before first paint; the prerender bakes no theme in.
 THEME_BOOT = "<script>try{if(localStorage.getItem('vk-theme-2')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>"
 # The home hero shows a still deck of three case screens until the 3D scene starts; preload them.
-PORTRAIT_PRELOAD = ('<link rel="preload" as="image" href="/img/w/orra-hero-titanium.webp" fetchpriority="high">\n'
-                    '<link rel="preload" as="image" href="/img/w/tinker-hero.webp">\n<link rel="preload" as="image" href="/img/w/4play-home-desktop-hero.webp">\n')
+PORTRAIT_PRELOAD = ('<link rel="preload" as="image" href="/img/w/mail-editor-matchups-live-preview-desktop-dark.webp" fetchpriority="high">\n'
+                    '<link rel="preload" as="image" href="/img/w/ds-matriculas-web-mobile.webp">\n<link rel="preload" as="image" href="/img/w/4play-home-desktop-hero.webp">\n')
 
 
 def head(lang, title, desc, path_en, path_pt, og_image, jsonld, og_type="website", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", canonical=True, preload_portrait=False):
@@ -330,7 +336,7 @@ OG_TEMPLATE = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8
 .plane img{width:380px;height:238px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid rgba(255,255,255,.14)}
 </style></head><body>
 <div class="board"><div class="plane">
-<div class="col"><img src="/img/w/hero/4play.webp" alt=""><img src="/img/w/hero/orra.webp" alt=""><img src="/img/w/hero/vantle.webp" alt=""></div>
+<div class="col"><img src="/img/w/hero/4play.webp" alt=""><img src="/img/w/hero/infatec.webp" alt=""><img src="/img/w/hero/vantle.webp" alt=""></div>
 <div class="col"><img src="/img/w/hero/email.webp" alt=""><img src="/img/w/hero/tinker.webp" alt=""><img src="/img/w/hero/crm.webp" alt=""></div>
 </div></div>
 <div class="fade"></div>
@@ -354,8 +360,8 @@ h1{font-size:54px;margin-top:14px}
 </body></html>"""
 
 OG_TXT = {
-    "en": {"avail": "Open to remote roles", "chips": ["UX/UI", "Product design", "Design systems", "Front-end"], "role": "Product Designer"},
-    "pt": {"avail": "Aberto a vagas remotas", "chips": ["UX/UI", "Product design", "Design systems", "Front-end"], "role": "Product Designer"},
+    "en": {"avail": "Open to remote roles", "chips": ["UX/UI", "Product design", "Design systems", "Prototyping"], "role": "Product Designer"},
+    "pt": {"avail": "Aberto a vagas remotas", "chips": ["UX/UI", "Product design", "Design systems", "Prototyping"], "role": "Product Designer"},
 }
 
 
@@ -384,7 +390,7 @@ async def main():
         await ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
 
         def watch(pg, label):
-            pg.on("pageerror", lambda e: errors.append(f"{label}: pageerror: {e}"))
+            pg.on("pageerror", lambda e: (print(label,e),errors.append(f"{label}: pageerror: {e}")))
             pg.on("console", lambda m: errors.append(f"{label}: console: {m.text}") if m.type == "error" and "favicon" not in m.text else None)
 
         # ---- render home (EN, PT) and collect case bodies
@@ -480,7 +486,7 @@ async def main():
         for c in cases:
             cid = c["id"]
             dd = c[lang]
-            path_en, path_pt = f"/work/{cid}/", f"/pt/work/{cid}/"
+            path_en, path_pt = f"{project_path(cid)}", f"/pt{project_path(cid)}"
             cur = path_pt if lang == "pt" else path_en
             img = SITE + (f"/og/work-{cid}-{lang}.jpg" if c.get("img") else OG[lang])
             title = f'{dd["title"]}: {cfg["case"]} | Victor Cavalcante'
@@ -488,7 +494,7 @@ async def main():
             if len(title) > 60: title = dd["title"]
             desc = trunc(dd["sum"])
             body = pages[lang]["works"][cid]
-            others = "".join(f'<li><a href="{prefix(lang)}/work/{o["id"]}/">{esc(o[lang]["title"])}</a></li>' for o in cases if o["id"] != cid)
+            others = "".join(f'<li><a href="{prefix(lang)}{project_path(o["id"])}">{esc(o[lang]["title"])}</a></li>' for o in cases if o["id"] != cid)
 
             def fix_lang(s):
                 s = re.sub(r'<a href="[^"]*"( (?:id|class)="lang-en")', lambda m: f'<a href="{path_en}"{m.group(1)}', s)
@@ -554,8 +560,8 @@ async def main():
         written.append((out, lang, path_en, path_pt, "work"))
 
     # ---- 404 (noindex, no canonical, links to every page)
-    links_en = "".join(f'<li><a href="/work/{c["id"]}/">{esc(c["en"]["title"])}</a></li>' for c in cases)
-    links_pt = "".join(f'<li><a href="/pt/work/{c["id"]}/">{esc(c["pt"]["title"])}</a></li>' for c in cases)
+    links_en = "".join(f'<li><a href="{project_path(c["id"])}">{esc(c["en"]["title"])}</a></li>' for c in cases)
+    links_pt = "".join(f'<li><a href="/pt{project_path(c["id"])}">{esc(c["pt"]["title"])}</a></li>' for c in cases)
     nf_head = head("en", "Page not found | Victor Cavalcante", "This page does not exist.", "/", None, SITE + OG["en"],
                    {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}, robots="noindex", canonical=False)
     write("404.html", f'''<!doctype html>
@@ -584,7 +590,7 @@ async def main():
     sm += entry("/", "/pt/", SITE + OG["en"])
     sm += entry("/design-system/", "/pt/design-system/")
     for c in cases:
-        sm += entry(f"/work/{c['id']}/", f"/pt/work/{c['id']}/", SITE + c["img"] if c["img"] else None)
+        sm += entry(f"{project_path(c['id'])}", f"/pt{project_path(c['id'])}", SITE + c["img"] if c["img"] else None)
     sm += "</urlset>\n"
     write("sitemap.xml", sm)
 
@@ -592,10 +598,10 @@ async def main():
 
     llm = f"""# {NAME}
 
-> Product designer (UX/UI) and front-end developer based in Brazil (UTC-3), open to remote roles. 6+ years of experience in product design and UI/UX, with a game design background. Designs flows, design systems and gamification, and builds the front-end (React, Next.js, TypeScript).
+> Product Designer (UX/UI) in Brazil (UTC−3). 6+ years in digital design, including 4+ in product design. Research, enterprise software, loyalty systems, games and AI-assisted prototyping.
 
 - Contact: {EMAIL}
-- Languages: Portuguese (native), English (C1, EF SET certified)
+- Languages: Portuguese (native), English (C1, EF SET certified), Spanish (intermediate)
 
 ## Pages
 
@@ -605,12 +611,12 @@ async def main():
 
 ## Freelance
 
-- Also open to freelance product design and front-end projects. Contact: {EMAIL}
+- Also open to freelance product design and AI-assisted prototyping projects. Contact: {EMAIL}
 
 ## Hire me
 
-- Roles: Product Designer (UX/UI), Front-end Developer
-- Time zone: UTC-3 (full overlap with US Eastern hours, about 4 h with Central Europe)
+- Roles: Product Designer (UX/UI), UX/UI Designer, Visual Designer
+- Time zone: UTC-3 (flexible overlap with US and European teams)
 - Contract: full-time via EOR or as a contractor
 - Contact: {EMAIL}
 - CV (EN, PDF): {SITE}{CV_FILES["en"]}
@@ -620,7 +626,7 @@ async def main():
 
 """
     for c in cases:
-        llm += f"- [{c['en']['title']}]({SITE}/work/{c['id']}/) ([PT]({SITE}/pt/work/{c['id']}/)): {trunc(c['en']['sum'], 140)}\n"
+        llm += f"- [{c['en']['title']}]({SITE}{project_path(c['id'])}) ([PT]({SITE}/pt{project_path(c['id'])})): {trunc(c['en']['sum'], 140)}\n"
     write("llms.txt", llm)
 
     write("_headers", """/*

@@ -3,7 +3,7 @@ name: Build
 on:
   pull_request:
   push:
-    branches: [main, dev]
+    branches: [main, dev, portfolio-product-design-v2]
 
 jobs:
   build:
@@ -21,3 +21,15 @@ jobs:
         run: sudo apt-get install -y poppler-utils
       - name: Build and check
         run: python3 build.py
+
+      - name: Verify portfolio preview
+        if: github.ref_name == 'portfolio-product-design-v2'
+        run: python3 preview_check.py
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'portfolio-product-design-v2'
+        with:
+          name: preview-site
+          retention-days: 1
+          path: |
+            public/
+            vk*.jpg
