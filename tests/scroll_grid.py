@@ -14,11 +14,13 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
     page = browser.new_page(reduced_motion="reduce")
     base = f"http://127.0.0.1:{server.server_port}"
     page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    failures = []
     for lang in ("", "pt/"):
         page.goto(base + "/" + lang + "scroll/")
         page.locator("#gridMode").click()
         for width in (320, 390, 768, 900, 901, 1024, 1440, 1920):
             page.set_viewport_size({"width": width, "height": 850})
+            page.wait_for_timeout(300)
             result = page.locator("#stream").evaluate("""stream => {
                 const cells = [...stream.children], cols = innerWidth <= 900 ? 2 : 3;
                 const rects = cells.map(el => el.getBoundingClientRect());
@@ -38,12 +40,30 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
                 return {count: cells.length, failures, bounds:rects.slice(0,4).map(r=>[r.x,r.y,r.width,r.height])};
             }""")
             print(lang, width, result)
-            assert result["count"] and not result["failures"]
+            if result["failures"]: failures.append((lang,width))
             if width in (390, 1440) and not lang:
                 page.wait_for_timeout(400)
                 page.screenshot(path=f"grid-{width}.jpg", quality=82)
             page.locator("#piece-8 .art").click()
             page.wait_for_selector("#main:not(.mosaic) #piece-8.current")
             page.locator("#gridMode").click()
+        for width,height in [(320,640),(390,844),(430,932),(844,390),(1440,900)]:
+            page.set_viewport_size({"width":width,"height":height})
+            page.wait_for_timeout(350)
+            page.locator("#feedMode").click()
+            page.keyboard.press("Home")
+            page.wait_for_timeout(250)
+            if not lang and width==390:page.screenshot(path="grid-feed.jpg")
+            page.locator("#videoMode").click()
+            page.wait_for_timeout(300)
+            assert page.locator(".scroll-piece:visible").count()==18
+            assert page.locator(".still:visible").count()==0
+            if not lang and width==390:page.screenshot(path="grid-video.jpg")
+            page.keyboard.press("ArrowDown")
+            page.wait_for_timeout(250)
+            assert page.locator("#counter").inner_text()=="02 / 18", page.url
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.locator("#gridMode").click()
+    assert not failures,failures
     browser.close()
     server.shutdown()

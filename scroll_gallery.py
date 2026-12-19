@@ -55,13 +55,14 @@ def gallery(lang, build):
     nav = nav.replace('data-scroll-link','aria-current="page" data-scroll-link')
     common = shell[shell.index('<script id="common">'):shell.index('</body>')]
     page=f'''<!doctype html><html lang="{build.inlang(lang)}"><head>
-    {head}{styles}<link rel="stylesheet" href="/scroll.css?v=grid2"></head>
+    {head}{styles}<link rel="stylesheet" href="/scroll.css?v=reels3"></head>
     <body class="nav-page visual-index">{nav}
     <main id="main" tabindex="-1">
       <div class="toolbar">
        <div class="intro"><h1>Scroll <em>My Work</em></h1><p>{tr("Take a break. See what I’ve been making.","Faça uma pausa. Veja o que andei criando.")}</p></div>
        <div class="switch" role="group" aria-label="{tr('View','Visualização')}">
        <button id="feedMode" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 17H14"/></svg>Feed</button>
+       <button id="videoMode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg>{tr('Video Only','Só vídeos')}</button>
        <button id="gridMode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>{tr('Grid','Grade')}</button></div>
       </div>
       <div id="stream" tabindex="0" aria-label="{escape(description)}">{''.join(items)}</div>
@@ -72,7 +73,7 @@ def gallery(lang, build):
       </div>
     </main>
     <dialog id="zoom"><button aria-label="{tr('Close','Fechar')}">×</button></dialog>
-    {common}<script defer src="/js/scroll.js"></script></body></html>'''
+    {common}<script defer src="/js/scroll.js?v=reels3"></script></body></html>'''
     out = path.strip('/')+'/index.html'
     build.write(out,page)
     return out,lang,'/scroll/','/pt/scroll/','work'

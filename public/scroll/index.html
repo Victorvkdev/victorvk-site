@@ -845,7 +845,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
 .nav-links [data-scroll-link]{white-space:nowrap}
 .nav-links [data-scroll-link]::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent-ink);border-radius:50%;vertical-align:middle;margin-right:6px}
 </style>
-<link rel="stylesheet" href="/scroll.css?v=grid2"></head>
+<link rel="stylesheet" href="/scroll.css?v=reels3"></head>
     <body class="nav-page visual-index">
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <nav class="nav" aria-label="Main" data-i-aria="nav.aria">
@@ -890,6 +890,7 @@ code { font-family: var(--font-mono); font-size: .86em; }
        <div class="intro"><h1>Scroll <em>My Work</em></h1><p>Take a break. See what I’ve been making.</p></div>
        <div class="switch" role="group" aria-label="View">
        <button id="feedMode" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 17H14"/></svg>Feed</button>
+       <button id="videoMode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg>Video Only</button>
        <button id="gridMode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Grid</button></div>
       </div>
       <div id="stream" tabindex="0" aria-label="Take a break and scroll through my work. Interfaces, experiments and short videos, one swipe at a time."><article class="scroll-piece still" id="piece-1" >
@@ -1482,4 +1483,4 @@ code { font-family: var(--font-mono); font-size: .86em; }
   if (story || spot || inside) { addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); tick(); }
 })();
 </script>
-<script defer src="/js/scroll.js"></script></body></html>
+<script defer src="/js/scroll.js?v=reels3"></script></body></html>
