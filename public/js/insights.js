@@ -2,7 +2,7 @@
   'use strict';
   const ga = document.currentScript.dataset.ga;
   // Public project IDs only. Keep unavailable integrations off.
-  const clarityId = 'zvm5j7za88', metaId = '';
+  const clarityId = 'zvm5j7za88', metaId = '1504773261255432';
   const live = ['victorvk.com','www.victorvk.com'].includes(location.hostname);
   const preview = !live && new URLSearchParams(location.search).has('vk_debug');
   if (!live && !preview) return;
@@ -71,16 +71,21 @@
   panel.querySelector('#vk-no').onclick=()=>save(false);
   panel.querySelector('#vk-save').onclick=()=>save();
   function start(p){
-    if(enabled.ads && p.ads===true && !window.fbq){
+    // These providers see the full URL. Skip unknown parameters and fragments.
+    const paramsList = [...new URLSearchParams(location.search)];
+    const safeHash = !location.hash || /^#[a-z0-9_-]{1,64}$/i.test(location.hash);
+    const campaignParam = ([k,v]) =>
+      /^(utm_(source|medium|campaign|content|term)|view|vk_debug)$/.test(k) && /^[a-z0-9_.-]{1,80}$/i.test(v);
+    const safeQuery = safeHash && paramsList.every(campaignParam);
+    const safeAdUrl = safeHash && paramsList.every(([k,v]) =>
+      campaignParam([k,v]) || (k==='fbclid' && /^[a-z0-9_-]{1,512}$/i.test(v)));
+    if(enabled.ads && p.ads===true && safeAdUrl && !window.fbq){
       const fb=window.fbq=function(){fb.callMethod?fb.callMethod.apply(fb,arguments):fb.queue.push(arguments)};
       fb.queue=[];fb.loaded=true;fb.version='2.0';fb.push=fb;window._fbq=fb;
-      fb('init',metaId);fb('track','PageView');
+      fb('set','autoConfig',false,metaId);fb('init',metaId);fb('track','PageView');
       if(location.pathname.includes('/work/'))fb('track','ViewContent');
       load('https://connect.facebook.net/en_US/fbevents.js');
     }
-    // Suppress replays when a URL contains unreviewed query parameters.
-    const safeQuery = [...new URLSearchParams(location.search)].every(([k,v]) =>
-      /^(utm_(source|medium|campaign|content|term)|view)$/.test(k) && /^[a-z0-9_.-]{1,80}$/i.test(v));
     if(enabled.replay && p.replay===true && safeQuery && !window.clarity){
       window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
       window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
