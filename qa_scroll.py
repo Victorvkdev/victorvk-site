@@ -11,7 +11,7 @@ with sync_playwright() as p:
  page=b.new_page(reduced_motion='reduce')
  page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
  errors=[]
- page.on("pageerror",lambda e:errors.append(str(e)))
+ page.on("pageerror",lambda e:(print("JS error",e),errors.append(str(e))))
  for lang in ['','pt/']:
   page.goto(base+'/'+lang+'scroll/')
   page.wait_for_timeout(350)
@@ -23,7 +23,7 @@ with sync_playwright() as p:
    print('width',w, page.evaluate('document.documentElement.scrollWidth-innerWidth'),page.locator('.nav .wrap').evaluate('e=>e.scrollWidth-e.clientWidth'))
    if w in (390,1440):page.screenshot(path=f'../qa{w}.jpg',quality=82)
   page.locator('#piece-1 button').click()
-  assert page.locator('#zoom').is_visible()
+  page.locator("#zoom").wait_for(state="visible",timeout=3000)
   page.keyboard.press('Escape')
   page.locator('#gridMode').click()
   page.wait_for_timeout(500)

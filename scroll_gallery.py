@@ -39,7 +39,7 @@ def gallery(lang, build):
         attr = f'data-video="{code}"' if video else ''
         loading = 'eager' if i < 2 else 'lazy'
         icon = '<path fill="currentColor" stroke="none" d="M7 4L20 12L7 20Z"/>' if video else '<path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/>'
-        items.append(f'''<article class="frame {'clip' if video else 'still'}" id="piece-{i+1}" {attr}>
+        items.append(f'''<article class="scroll-piece {'clip' if video else 'still'}" id="piece-{i+1}" {attr}>
           <div class="stage"><button class="art" aria-label="{label} · {project} · {caption}">
             <img src="{src}" alt="{project} · {caption}" width="{360 if video else 1440}" height="{640 if video else 900}" loading="{loading}" decoding="async">
             <span class="action"><svg aria-hidden="true" viewBox="0 0 24 24">{icon}</svg></span>
