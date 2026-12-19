@@ -825,9 +825,15 @@ code { font-family: var(--font-mono); font-size: .86em; }
 }
 @media(min-width:980px) and (max-width:1140px){.nav-links a{padding-inline:7px;font-size:13px}.nav .wrap{gap:12px}}
 .nav-links [data-scroll-link]{white-space:nowrap}
-.nav-links [data-scroll-link]::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent-ink);border-radius:50%;vertical-align:middle;margin-right:6px}
-
 .nav-play {display:none}
+@media(min-width:980px){
+  .nav:has(.nav-play) .nav-links [data-scroll-link]{display:none}
+  .nav .nav-play{display:inline-flex;justify-content:center;align-items:center;gap:7px;
+    width:auto;white-space:nowrap;padding-inline:14px;border-radius:var(--radius-pill);
+    background:var(--pop);color:#171021;border:0;font-size:13px;font-weight:600}
+  .nav .nav-play::after{content:attr(aria-label)}
+  .nav .nav-play:hover{filter:brightness(.94)}
+}
 @media(max-width:979px) {
   body:has(#top.hero) .nav-play {display:inline-grid;background:var(--pop);color:#171021;border:0}
   .nav .wrap{gap:8px}

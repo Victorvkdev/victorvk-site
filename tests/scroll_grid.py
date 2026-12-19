@@ -78,10 +78,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory="public"))
     page.set_default_timeout(6000)
     for lang in ("", "pt/"):
         page.goto(base+"/"+lang)
-        for w in (320,375,390):
+        for w in (980,1024,1141,1440,320,375,390):
             page.set_viewport_size({"width":w,"height":844})
             page.wait_for_timeout(300)
-            assert page.locator(".nav-play").is_visible()
+            play=page.locator(".nav-play")
+            assert play.is_visible() and play.get_attribute("href")=="/"+lang+"scroll/"
+            if w>=980:
+                assert play.evaluate("n=>getComputedStyle(n,'::after').content.includes('Scroll My Work')")
+                assert not page.locator(".nav-links [data-scroll-link]").is_visible()
+                assert page.locator(".nav-cta").is_visible()
             assert page.locator(".nav .wrap").evaluate("n=>n.scrollWidth<=n.clientWidth+1")
         page.screenshot(path="grid-home.jpg")
         page.locator(".nav-play").click()
