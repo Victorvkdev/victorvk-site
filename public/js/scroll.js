@@ -28,7 +28,7 @@
     command(frame,frame.dataset.muted === 'yes' ? 'mute' : 'unMute');
     command(frame,'playVideo');
   }
-  function prepare(item) {
+  function prepare(item, autoplay=false, muted=true) {
     if (pool.has(item)) return pool.get(item);
     const frame = document.createElement('iframe');
     frame.title = item.querySelector('img').alt;
@@ -36,7 +36,7 @@
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = 'https://www.youtube-nocookie.com/embed/' + item.dataset.video +
-      '?enablejsapi=1&playsinline=1&rel=0&autoplay=0&origin=' + encodeURIComponent(location.origin);
+      '?enablejsapi=1&playsinline=1&rel=0&autoplay=' + Number(autoplay) + '&mute=' + Number(muted) + '&origin=' + encodeURIComponent(location.origin);
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden','true');
     frame.onload = () => {
@@ -78,7 +78,7 @@
   function play(item,muted) {
     if (!item.dataset.video || active!==item || document.hidden || mode==='grid') return;
     clearTimeout(timer);
-    player=prepare(item);
+    player=prepare(item,true,muted);
     player.dataset.muted=muted?'yes':'no';
     player.classList.add('playing');
     player.removeAttribute('aria-hidden');
@@ -196,8 +196,12 @@
     zoom.append(copy);
     zoom.showModal();
   }
+  stream.addEventListener('dragstart',e=>{
+    if(mode!=='grid' && e.target.closest('.art')) e.preventDefault();
+  });
   stream.addEventListener('pointerdown',e=>{
     if(mode==='grid'||e.button!==0||!e.isPrimary||e.target.closest('a,iframe')) {press=null;return;}
+    e.target.closest('.art')?.setPointerCapture(e.pointerId);
     press={id:e.pointerId,x:e.clientX,y:e.clientY,item:active};
     main.classList.remove('swipe-hint');
   });
