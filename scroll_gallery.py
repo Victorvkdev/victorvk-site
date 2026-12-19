@@ -55,7 +55,7 @@ def gallery(lang, build):
     nav = nav.replace('data-scroll-link','aria-current="page" data-scroll-link')
     common = shell[shell.index('<script id="common">'):shell.index('</body>')]
     page=f'''<!doctype html><html lang="{build.inlang(lang)}"><head>
-    {head}{styles}<link rel="stylesheet" href="/scroll.css"></head>
+    {head}{styles}<link rel="stylesheet" href="/scroll.css?v=grid2"></head>
     <body class="nav-page visual-index">{nav}
     <main id="main" tabindex="-1">
       <div class="toolbar">
